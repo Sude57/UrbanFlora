@@ -1,0 +1,6 @@
+{
+  "name": "UrbanFlora",
+  "description": "Mobil florayı ve şehir ağaçlarını haritalandırıp keşfeden kentsel ekoloji takip ve başarım uygulaması.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

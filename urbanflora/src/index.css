@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@layer utilities {
+  @keyframes gentle-sway {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(3deg); }
+  }
+
+  @keyframes float-petal-slow {
+    0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-100px) rotate(180deg) scale(0.8); opacity: 0; }
+  }
+
+  .animate-gentle-sway {
+    animation: gentle-sway 6s ease-in-out infinite;
+  }
+
+  .animate-float-petal-1 {
+    animation: float-petal-slow 8s infinite ease-in-out;
+  }
+  .animate-float-petal-2 {
+    animation: float-petal-slow 11s infinite ease-in-out 2s;
+  }
+}
+
+/* Custom flowery layout styles */
+.bg-botanic-garden {
+  background-color: #fbfdfa;
+  background-image: 
+    radial-gradient(circle at 5% 15%, rgba(16, 185, 129, 0.07) 0%, transparent 45%),
+    radial-gradient(circle at 95% 45%, rgba(236, 72, 153, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
+}
+
+.flower-card-glow {
+  box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.15), 0 1px 3px rgba(16, 185, 129, 0.05);
+}

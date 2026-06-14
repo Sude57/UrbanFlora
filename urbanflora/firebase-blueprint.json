@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile containing level, XP, and stats.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique user ID." },
+        "displayName": { "type": "string", "description": "Name of the user." },
+        "email": { "type": "string", "description": "Email of the user." },
+        "level": { "type": "integer", "description": "User tier/level." },
+        "xp": { "type": "integer", "description": "Current experience points." },
+        "points": { "type": "integer", "description": "Social/exploration points." },
+        "badgesCount": { "type": "integer", "description": "Total unlocked badges." }
+      },
+      "required": ["uid", "displayName", "email", "level", "xp"]
+    },
+    "Discovery": {
+      "title": "Plant Discovery",
+      "description": "A flora discovery recorded by a user at a given location.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Discovery ID." },
+        "userId": { "type": "string", "description": "User who discovered it." },
+        "plantId": { "type": "string", "description": "A unique identifier for the plant species." },
+        "plantName": { "type": "string", "description": "Common name of the plant." },
+        "latinName": { "type": "string", "description": "Botanical/latin name of the plant." },
+        "category": { "type": "string", "description": "Plant group (e.g., 'tree', 'flower', 'shrub', 'rare')." },
+        "locationName": { "type": "string", "description": "Readable location string." },
+        "latitude": { "type": "number", "description": "Latitude coordinates." },
+        "longitude": { "type": "number", "description": "Longitude coordinates." },
+        "discoveredAt": { "type": "string", "format": "date-time", "description": "When the discovery occurred." },
+        "photoUrl": { "type": "string", "description": "Image URL representing the discovery." }
+      },
+      "required": ["id", "userId", "plantId", "plantName", "discoveredAt"]
+    },
+    "Favorite": {
+      "title": "Favorite Plant",
+      "description": "A plant marked as a favorite by the user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Favorite ID." },
+        "userId": { "type": "string", "description": "User who favorited." },
+        "plantId": { "type": "string", "description": "Favorite plant ID." },
+        "addedAt": { "type": "string", "format": "date-time", "description": "When it was favorited." }
+      },
+      "required": ["id", "userId", "plantId", "addedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile configurations."
+    },
+    "/users/{userId}/private/info": {
+      "schema": {
+        "title": "Private Info",
+        "description": "PII for security split collection strategy.",
+        "type": "object",
+        "properties": {
+          "email": { "type": "string" }
+        },
+        "required": ["email"]
+      },
+      "description": "Private contact credentials for Split Collection PII isolation."
+    },
+    "/discoveries/{discoveryId}": {
+      "schema": { "$ref": "#/entities/Discovery" },
+      "description": "List of global flora discoveries."
+    },
+    "/favorites/{favoriteId}": {
+      "schema": { "$ref": "#/entities/Favorite" },
+      "description": "List of user-favorited plants."
+    }
+  }
+}
